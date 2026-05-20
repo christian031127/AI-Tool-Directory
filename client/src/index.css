@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    --border-color: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+  }
+
+  .dark {
+    --bg-primary: #0f172a; /* Deep Navy / Slate */
+    --bg-secondary: #1e293b;
+    --bg-glass: rgba(15, 23, 42, 0.7);
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hide scrollbar for clean UI in specific areas if needed */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Thin scrollbar for chat area */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 10px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.markdown-body {
+  @apply space-y-4;
+}
+
+.markdown-body p {
+  @apply leading-relaxed;
+}
+
+.markdown-body a {
+  @apply text-[var(--accent)] hover:underline;
+}
+
+.markdown-body strong {
+  @apply font-semibold;
+}
+
+.markdown-body ul {
+  @apply list-disc pl-5 space-y-1;
+}
+
+.markdown-body ol {
+  @apply list-decimal pl-5 space-y-1;
+}
+
+.markdown-body code {
+  @apply bg-[var(--bg-secondary)] text-[var(--text-primary)] px-1.5 py-0.5 rounded-md text-sm font-mono border border-[var(--border-color)];
+}
+
+.markdown-body pre {
+  @apply bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl p-4 overflow-x-auto;
+}
+
+.markdown-body pre code {
+  @apply bg-transparent border-none p-0 text-sm;
+}
+
